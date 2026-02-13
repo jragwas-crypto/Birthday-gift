@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Baby ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Intro Screen */
+.intro {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4b8b;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffe3ec;
+    transform: scale(1.05);
+}
+
+/* Message Section */
+.message {
+    display: none;
+    padding: 40px 20px;
+    animation: fadeIn 2s ease forwards;
+}
+
+.message h1 {
+    font-size: 2rem;
+}
+
+.message p {
+    max-width: 520px;
+    margin: 18px auto;
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+/* Surprise Popup */
+.surprise {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.surprise-box {
+    background: white;
+    color: #ff4b8b;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 300px;
+}
+
+.surprise-box h2 {
+    margin-top: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .message h1 { font-size: 1.6rem; }
+    .message p { font-size: 1rem; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="intro" id="intro">
+    <h1>Baby ❤️<br>Surprise 🎁</h1>
+    <button onclick="showMessage()">Play 💕</button>
+</div>
+
+<!-- Message -->
+<div class="message" id="message">
+    <h1>🎂 Happy Birthday Baby ❤️</h1>
+    <h2>And Happy Valentine's Day 💕</h2>
+
+    <p>
+        Today is special not just because it’s your birthday,
+        but because the world was blessed with someone as beautiful as you.
+    </p>
+
+    <p>
+        On this Valentine’s Day, I don’t wish for anything else
+        because loving you is already the most beautiful gift life has given me.
+        You are the reason my heart feels full, my days feel brighter, and my world feels complete.
+    </p>
+
+    <p>
+        Baby, thank you for loving me, for staying with me,
+        and for making even the simplest days feel magical.
+        Every moment with you is something I treasure deeply.
+    </p>
+
+    <p>
+        I pray that all your dreams come true.
+        I will always be here supporting you, protecting you,
+        and loving you more and more each day.
+    </p>
+
+    <button onclick="showSurprise()">Open Me 🎁</button>
+
+    <p style="margin-top:30px;">
+        Forever yours,<br>
+        Jr ❤️
+    </p>
+</div>
+
+<!-- Surprise Popup -->
+<div class="surprise" id="surprise">
+    <div class="surprise-box">
+        <h2>I Love You Baby ❤️</h2>
+        <p>
+            Not just today.
+            Not just on your birthday.
+            Not just on Valentine’s Day.
+            But every single day.
+        </p>
+        <button onclick="closeSurprise()">Close 💕</button>
+    </div>
+</div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+function showMessage() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("message").style.display = "block";
+    startConfetti();
+    createHearts();
+}
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "flex";
+    startConfetti();
+}
+
+function closeSurprise() {
+    document.getElementById("surprise").style.display = "none";
+}
+
+function startConfetti() {
+    var duration = 3000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            spread: 70,
+            origin: { y: 0.6 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
